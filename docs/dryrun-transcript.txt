@@ -1,0 +1,17 @@
+dry run: agents=['Claude', 'Codex', 'Gemini', 'DeepSeek', 'Grok'] manager=Grok (all backends mocked; temp dir /tmp/fab_dryrun_xxxx)
+
+[User] Hello team, can someone look at today's results?
+  <- [Claude] mock reply #1 to: Hello team, can someone look at today's results?
+  <- [Codex] mock reply #1 to: Hello team, can someone look at today's results?
+  <- [Grok] mock reply #1 to: Hello team, can someone look at today's results?
+  <- [DeepSeek] mock reply #1 to: Hello team, can someone look at today's results?
+
+[User] @Grok please plan the analysis and split it up
+  <- [Grok] mock reply #2 to: Grok please plan the analysis and split it up
+     @Claude please take a look.
+  <- [Claude] on it (asked by Grok).
+
+[User] @Gemini review the figure legend
+  <- [Gemini] mock reply #2 to: Gemini review the figure legend
+
+done.

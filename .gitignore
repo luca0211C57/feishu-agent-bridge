@@ -1,0 +1,22 @@
+# runtime state and secrets: never commit
+data/
+workspace/
+.env
+.env.*
+!.env.example
+apps.json
+lung_app.json
+config.json
+*.db
+*.db-shm
+*.db-wal
+*.log
+status.json
+run.pid
+# python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#475569"/></marker>
+    <style>
+      .box{fill:#f8fafc;stroke:#475569;stroke-width:1.5;rx:8}
+      .core{fill:#eef2ff;stroke:#4f46e5;stroke-width:2;rx:10}
+      .ag{fill:#ecfdf5;stroke:#059669;stroke-width:1.5;rx:8}
+      .ext{fill:#fff7ed;stroke:#ea580c;stroke-width:1.5;rx:8}
+      .t{font-size:14px;fill:#0f172a} .s{font-size:12px;fill:#475569} .h{font-size:15px;font-weight:bold;fill:#0f172a}
+      .l{stroke:#475569;stroke-width:1.6;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <text x="20" y="28" class="h" style="font-size:18px">feishu-agent-bridge: one group chat, many agents</text>
+
+  <rect class="box" x="20" y="60" width="210" height="150"/>
+  <text x="125" y="86" class="h" text-anchor="middle">Feishu / Lark group</text>
+  <text x="125" y="112" class="t" text-anchor="middle">human @-mentions an agent,</text>
+  <text x="125" y="132" class="t" text-anchor="middle">writes to everyone, or DMs one</text>
+  <text x="125" y="160" class="s" text-anchor="middle">one bot app per agent</text>
+  <text x="125" y="178" class="s" text-anchor="middle">(own name, own identity)</text>
+
+  <rect class="core" x="300" y="50" width="400" height="460"/>
+  <text x="500" y="76" class="h" text-anchor="middle">bridge (one process)</text>
+
+  <rect class="box" x="320" y="92" width="170" height="64"/>
+  <text x="405" y="116" class="t" text-anchor="middle">WebSocket children</text>
+  <text x="405" y="136" class="s" text-anchor="middle">1 per app, auto-reconnect</text>
+  <rect class="box" x="510" y="92" width="170" height="64"/>
+  <text x="595" y="116" class="t" text-anchor="middle">Catch-up poller</text>
+  <text x="595" y="136" class="s" text-anchor="middle">REST list, covers WS gaps</text>
+
+  <rect class="box" x="320" y="176" width="360" height="74"/>
+  <text x="500" y="200" class="t" text-anchor="middle">ingest: dedupe by message_id, ack, route</text>
+  <text x="500" y="220" class="s" text-anchor="middle">@name -&gt; that agent · no @ -&gt; broadcast ([SKIP] allowed)</text>
+  <text x="500" y="238" class="s" text-anchor="middle">agent reply containing @other -&gt; relayed (hop cap)</text>
+
+  <rect class="box" x="320" y="270" width="360" height="64"/>
+  <text x="500" y="294" class="t" text-anchor="middle">SQLite: messages · jobs · chats</text>
+  <text x="500" y="314" class="s" text-anchor="middle">per-agent queue, coalescing, crash-safe re-queue</text>
+
+  <rect class="box" x="320" y="354" width="360" height="64"/>
+  <text x="500" y="378" class="t" text-anchor="middle">workers (parallel cap) + prompt builder</text>
+  <text x="500" y="398" class="s" text-anchor="middle">history + role + routing rules -&gt; Backend.run(req)</text>
+
+  <rect class="box" x="320" y="438" width="360" height="60" style="stroke:#dc2626"/>
+  <text x="500" y="462" class="t" text-anchor="middle">wall-clock watchdog + process-tree kill</text>
+  <text x="500" y="482" class="s" text-anchor="middle">time.time() deadline; SIGTERM -&gt; SIGKILL, incl. setsid children</text>
+
+  <rect class="ag" x="770" y="60" width="190" height="60"/>
+  <text x="865" y="85" class="t" text-anchor="middle">claude-cli · codex-cli</text>
+  <text x="865" y="105" class="s" text-anchor="middle">agy-cli · dsh-cli · grok-cli</text>
+  <rect class="ag" x="770" y="140" width="190" height="60"/>
+  <text x="865" y="165" class="t" text-anchor="middle">xai-api (Grok)</text>
+  <text x="865" y="185" class="s" text-anchor="middle">Responses / Chat Completions</text>
+  <rect class="ag" x="770" y="220" width="190" height="60"/>
+  <text x="865" y="245" class="t" text-anchor="middle">command · mock</text>
+  <text x="865" y="265" class="s" text-anchor="middle">any program · deterministic fake</text>
+  <rect class="ext" x="770" y="300" width="190" height="76"/>
+  <text x="865" y="325" class="t" text-anchor="middle">external-webhook</text>
+  <text x="865" y="345" class="s" text-anchor="middle">hosted agent, replies later via</text>
+  <text x="865" y="361" class="s" text-anchor="middle">agent_bridge.reply · deputy fallback</text>
+  <rect class="box" x="770" y="410" width="190" height="88"/>
+  <text x="865" y="436" class="t" text-anchor="middle">shared workspace dir</text>
+  <text x="865" y="456" class="s" text-anchor="middle">new images/docs are diffed</text>
+  <text x="865" y="472" class="s" text-anchor="middle">and posted back to the chat</text>
+
+  <path class="l" d="M230,110 L318,110"/>
+  <path class="l" d="M318,150 L232,150" />
+  <path class="l" d="M500,156 L500,174"/>
+  <path class="l" d="M500,250 L500,268"/>
+  <path class="l" d="M500,334 L500,352"/>
+  <path class="l" d="M500,418 L500,436"/>
+  <path class="l" d="M682,386 L768,100"/>
+  <path class="l" d="M682,386 L768,170"/>
+  <path class="l" d="M682,390 L768,250"/>
+  <path class="l" d="M682,394 L768,338"/>
+  <path class="l" d="M768,450 L682,402"/>
+</svg>

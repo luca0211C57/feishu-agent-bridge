@@ -1,0 +1,7 @@
+{
+  "claude":   {"agent": "Claude",   "app_id": "YOUR_APP_ID", "app_secret_env": "FEISHU_CLAUDE_APP_SECRET"},
+  "codex":    {"agent": "Codex",    "app_id": "YOUR_APP_ID", "app_secret_env": "FEISHU_CODEX_APP_SECRET"},
+  "gemini":   {"agent": "Gemini",   "app_id": "YOUR_APP_ID", "app_secret_env": "FEISHU_GEMINI_APP_SECRET"},
+  "deepseek": {"agent": "DeepSeek", "app_id": "YOUR_APP_ID", "app_secret_env": "FEISHU_DEEPSEEK_APP_SECRET"},
+  "grok":     {"agent": "Grok",     "app_id": "YOUR_APP_ID", "app_secret_env": "FEISHU_GROK_APP_SECRET"}
+}

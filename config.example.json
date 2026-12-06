@@ -1,0 +1,38 @@
+{
+  "locale": "en",
+  "user_name": "User",
+  "manager": "Grok",
+  "deputy": "Claude",
+  "timeout_sec": 600,
+  "broadcast_timeout_sec": 120,
+  "max_parallel": 4,
+  "hop_cap": 4,
+  "feishu_base_url": "https://open.feishu.cn",
+
+  "agents": {
+    "Claude": {
+      "backend": "claude-cli",
+      "role": "Writing and code changes. Deputy manager.",
+      "models": {"task": "", "broadcast": "sonnet"}
+    },
+    "Codex": {
+      "backend": "codex-cli",
+      "role": "Data processing, scripts, plots and literature reading."
+    },
+    "Gemini": {
+      "backend": "agy-cli",
+      "role": "Reviews long documents and figures; comments only, never edits.",
+      "options": {"timeout_sec": 600}
+    },
+    "DeepSeek": {
+      "backend": "dsh-cli",
+      "role": "Reviews calculations and statistics; comments only."
+    },
+    "Grok": {
+      "backend": "xai-api",
+      "role": "Group manager: breaks the user's tasks down, assigns them with @, tracks progress and summarises.",
+      "models": {"task": "grok-4.7", "broadcast": "grok-4.20-0309-non-reasoning"},
+      "options": {"api": "responses", "api_key_env": "XAI_API_KEY", "store": false}
+    }
+  }
+}
